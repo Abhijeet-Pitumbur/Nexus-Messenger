@@ -1,0 +1,401 @@
+/* client/src/stylesheets/current-chat-pane.css */
+
+/* ==========================================================================
+    Nexus Messenger – Current Chat Pane
+    --------------------------------------------------------------------------
+    Overview:
+    - Styles for the active chat view: header, message list, message bubbles,
+      placeholders, and profile picture modal.
+
+    Layout:
+    - Flex column with scrollable message area and sticky header spacing.
+
+    Message Bubbles:
+    - Separate themes for "my-message" and "their-message".
+    - Grouping radii for first/last messages of a block.
+    - Timestamp and author labels, read receipt icon alignment.
+
+    States & Placeholders:
+    - Welcome/empty-state visuals with Lottie and gradient glow backdrops.
+
+    Accessibility:
+    - Preserves text selection styles and readable contrast on gradients.
+
+    Conventions:
+    - Uses utility classes (e.g., ".first-message-of-block") for stateful shapes.
+   ========================================================================== */
+
+.current-chat-pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.current-chat-placeholder {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  text-align: center;
+}
+
+.placeholder-container {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+}
+
+.placeholder-animation-container {
+  display: grid;
+  isolation: isolate;
+  place-items: center;
+  position: relative;
+}
+
+.placeholder-animation-container::before {
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle,
+      rgba(110, 209, 255, 0.7),
+      rgba(187, 94, 241, 0.7) 30%);
+  border-radius: 999px;
+  content: "";
+  filter: blur(32px);
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  position: absolute;
+  transform: translateZ(0);
+  will-change: filter, transform;
+  width: 60%;
+  z-index: 0;
+}
+
+.placeholder-headline,
+.placeholder-subheadline {
+  color: #ffffff;
+  margin: 5px;
+}
+
+.placeholder-headline {
+  font-size: 34px;
+  font-weight: 600;
+  opacity: 0.8;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.placeholder-subheadline {
+  opacity: 0.6;
+}
+
+.welcome-animation,
+.waving-hand-animation {
+  max-width: min(60vw, 420px);
+  pointer-events: none;
+  position: relative;
+  user-select: none;
+  z-index: 1;
+}
+
+.welcome-animation {
+  height: 355px;
+}
+
+.waving-hand-animation {
+  height: 200px;
+  margin: -10px 20px 20px 0;
+}
+
+.current-chat-header {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 0 10px;
+}
+
+.current-chat-header-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.current-chat-name {
+  flex: 1;
+  font-size: 1.2rem;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.current-chat-subheadline {
+  color: #d6d6d6;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.current-chat-subheadline.typing-indicator {
+  font-style: italic;
+}
+
+.current-chat-messages {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent,
+      #000000 15px,
+      #000000 calc(100% - 5px),
+      transparent);
+  flex: 1;
+  mask-image: linear-gradient(to bottom,
+      transparent,
+      #000000 15px,
+      #000000 calc(100% - 5px),
+      transparent);
+  margin-bottom: 8px;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.current-chat-messages ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list-of-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0;
+  max-width: 70%;
+}
+
+.message.my-message {
+  align-self: flex-end;
+}
+
+.message.their-message {
+  align-self: flex-start;
+}
+
+.message-bubble {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  max-width: 100%;
+  min-width: 100px;
+  padding: 10px 14px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.message.my-message .message-bubble {
+  background: linear-gradient(180deg,
+      #de49d4,
+      #1dc0fb);
+  background-attachment: fixed;
+  background-position: 0 10vh;
+  background-size: 100% 90vh;
+  border: none;
+  border-radius: 18px 8px 8px 18px;
+  color: #0b0b0b;
+}
+
+.message.their-message .message-bubble {
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  background: rgba(83, 83, 83, 0.9);
+  border-radius: 8px 18px 18px 8px;
+  color: #eaeaea;
+}
+
+.message.my-message.first-message-of-block .message-bubble {
+  border-top-right-radius: 18px;
+}
+
+.message.their-message.first-message-of-block .message-bubble {
+  border-top-left-radius: 18px;
+}
+
+.message.my-message.last-message-of-block .message-bubble {
+  border-bottom-right-radius: 18px;
+}
+
+.message.their-message.last-message-of-block .message-bubble {
+  border-bottom-left-radius: 18px;
+}
+
+.message-author {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 2px 0 0 5px;
+}
+
+.message-content {
+  -ms-user-select: text !important;
+  -webkit-user-select: text !important;
+  display: block;
+  font-weight: 500;
+  user-select: text !important;
+  white-space: pre-wrap;
+}
+
+.message-content::selection {
+  background: #6a6a6a;
+  color: #ffffff;
+}
+
+.message-content::-moz-selection {
+  background: #6a6a6a;
+  color: #ffffff;
+}
+
+.my-message .message-content::selection {
+  background: #6532a7;
+  color: #ffffff;
+}
+
+.my-message .message-content::-moz-selection {
+  background: #6532a7;
+  color: #ffffff;
+}
+
+.message-timestamp {
+  display: block;
+  font-size: 0.72rem;
+  margin-top: 4px;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.message.my-message .message-timestamp {
+  color: rgba(0, 0, 0, 0.9);
+  opacity: 1;
+}
+
+.message.their-message .message-timestamp {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.file-attachment-bubble {
+  display: flex;
+  padding: 0 5px 0 0;
+}
+
+.download-file-attachment-button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-right: 5px;
+  transition: transform 120ms ease;
+}
+
+.download-file-attachment-button:hover {
+  transform: scale(1.15);
+}
+
+.download-file-attachment-button:active {
+  transform: scale(1.05);
+}
+
+.file-attachment-bubble img {
+  height: 37px;
+  opacity: 0.75;
+}
+
+.message.my-message .file-attachment-bubble img {
+  filter: invert(1);
+}
+
+.message-bubble .file-attachment-name {
+  -ms-user-select: text !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+.file-attachment-name::selection {
+  background: #6a6a6a;
+  color: #ffffff;
+}
+
+.file-attachment-name::-moz-selection {
+  background: #6a6a6a;
+  color: #ffffff;
+}
+
+.my-message .file-attachment-name::selection {
+  background: #6532a7;
+  color: #ffffff;
+}
+
+.my-message .file-attachment-name::-moz-selection {
+  background: #6532a7;
+  color: #ffffff;
+}
+
+.message-bubble .file-attachment-size {
+  opacity: 0.55;
+}
+
+.my-message .message-content .linkified-url {
+  color: #003585;
+  text-decoration: underline;
+}
+
+.my-message .message-content .linkified-url:hover {
+  color: #002762;
+}
+
+.their-message .message-content .linkified-url {
+  color: #7398d0;
+  text-decoration: underline;
+}
+
+.their-message .message-content .linkified-url:hover {
+  color: #5883c4;
+}
+
+.read-receipt-icon {
+  height: 10px;
+  margin-right: 6px;
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+  vertical-align: -1px;
+}
+
+.view-profile-picture-button {
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  line-height: 0;
+  padding: 0;
+}
+
+.profile-picture-modal .modal-title {
+  text-align: center;
+}
+
+.profile-picture-modal .modal-content {
+  display: grid;
+  padding: 16px;
+  place-items: center;
+}
+
+.large-profile-picture {
+  height: 240px;
+  width: 240px;
+}

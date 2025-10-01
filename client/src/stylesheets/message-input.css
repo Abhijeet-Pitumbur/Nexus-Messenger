@@ -1,0 +1,391 @@
+/* client/src/stylesheets/message-input.css */
+
+/* ==========================================================================
+    Nexus Messenger – Message Composer
+    --------------------------------------------------------------------------
+    Overview:
+    - Styles for the message input, AI autocompletion underlay, trailing icons,
+      emoji picker, and send button.
+
+    Input Container:
+    - Glassmorphism field with animated gradient focus ring and glow.
+    - Underlay displays AI suggestion ghost text and <kbd>Tab</kbd> hint.
+
+    Controls:
+    - Trailing icons for file attachment and emoji selection with scale feedback.
+    - Emoji picker popover with search, categories, and interactive rows.
+
+    Actions:
+    - Send button with gradient background, hover motion, and disabled state.
+
+    Conventions:
+    - Class names are scoped to "message-" and "emoji-picker-" to avoid overlap.
+    - Animations use file-specific keyframe names to prevent collisions.
+   ========================================================================== */
+
+.message-composer {
+  align-items: center;
+  display: flex;
+  gap: 13px;
+  margin: 0 8px 8px;
+}
+
+.message-input-container {
+  background: rgba(20, 20, 20, 0.6);
+  border: 3px solid transparent;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 0 0 0 rgba(138, 163, 255, 0);
+  flex: 1;
+  isolation: isolate;
+  margin: 0;
+  position: relative;
+  transition:
+    border-color 160ms ease,
+    box-shadow 260ms ease,
+    background-position 260ms ease;
+}
+
+.message-input-container:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.message-input-container:focus-within {
+  animation:
+    message-input-gradient-slide 800ms ease,
+    message-input-glow 700ms ease-out;
+  background:
+    linear-gradient(rgba(27, 27, 27, 0.92), rgba(27, 27, 27, 0.92)) padding-box,
+    linear-gradient(90deg,
+      var(--secondary-color),
+      var(--primary-color),
+      var(--secondary-color)) border-box;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-position: 180% 0;
+  background-size: 200% 100%;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    0 0 0 4px rgba(138, 163, 255, 0.25);
+}
+
+@keyframes message-input-gradient-slide {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes message-input-glow {
+  0% {
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--primary-color) 0%, transparent),
+      0 0 0 0 color-mix(in srgb, var(--secondary-color) 0%, transparent);
+  }
+
+  45% {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--primary-color) 55%, transparent),
+      0 0 28px 6px color-mix(in srgb, var(--secondary-color) 35%, transparent);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--tertiary-color) 35%, transparent),
+      0 0 0 0 transparent;
+  }
+}
+
+.message-input {
+  background: transparent;
+  border: none;
+  caret-color: #ffffff;
+  color: #ffffff;
+  outline: none;
+  position: relative;
+}
+
+.message-input,
+.message-input-underlay {
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: normal;
+  line-height: 1.4;
+  padding: 13px 81px 13.5px 17px;
+  width: 100%;
+}
+
+.message-input-container:focus-within .message-input-underlay {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.message-input-underlay {
+  border-radius: inherit;
+  color: rgba(255, 255, 255, 0.35);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  white-space: pre;
+  z-index: 0;
+}
+
+.message-input-underlay kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.8em;
+  line-height: 1.6;
+  margin-left: 4px;
+  padding: 0 6px;
+  transform: translateY(-1px);
+}
+
+.ai-autocompletion-text {
+  color: transparent;
+}
+
+.message-input-trailing-icons {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  right: 17px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.message-input-trailing-icon {
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  height: 26px;
+  padding: 0;
+  place-items: center;
+  transition: transform 120ms ease;
+  width: 26px;
+}
+
+.message-input-trailing-icon:hover {
+  transform: scale(1.25);
+}
+
+.message-input-trailing-icon:active {
+  transform: scale(1.07);
+}
+
+.message-input-trailing-icon img {
+  height: 70%;
+  object-fit: contain;
+  opacity: 0.85;
+  pointer-events: none;
+  width: 70%;
+}
+
+.emoji-picker-container {
+  -webkit-backdrop-filter: blur(5px) saturate(140%);
+  backdrop-filter: blur(5px) saturate(140%);
+  background: linear-gradient(180deg,
+      rgba(42, 33, 55, 0.95) 0%,
+      rgba(37, 49, 58, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  bottom: 150%;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  opacity: 0;
+  overflow: hidden;
+  padding: 8px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 0s linear 160ms;
+  visibility: hidden;
+  z-index: 99;
+}
+
+.emoji-picker-container.show-emoji-picker {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
+  visibility: visible;
+}
+
+.emoji-picker-root {
+  display: flex;
+  flex-direction: column;
+  height: 352px;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.emoji-picker-search {
+  appearance: none;
+  background: #4e4651;
+  border: 0;
+  border-radius: 10px;
+  color: #e5e5e5;
+  font-family: inherit;
+  font-size: 14px;
+  margin-block-start: 8px;
+  margin-inline: 8px;
+  outline: none;
+  padding: 8px 15px;
+  position: relative;
+  z-index: 999;
+}
+
+.emoji-picker-search::placeholder {
+  color: #9c9c9c;
+}
+
+.emoji-picker-viewport {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent,
+      #000000 8px,
+      #000000 calc(100% - 18px),
+      transparent);
+  flex: 1;
+  mask-image: linear-gradient(to bottom,
+      transparent,
+      #000000 8px,
+      #000000 calc(100% - 18px),
+      transparent);
+  outline: none;
+  overflow: hidden;
+  position: relative;
+}
+
+.emoji-picker-loading,
+.emoji-picker-empty {
+  align-items: center;
+  color: #afafaf;
+  display: flex;
+  font-size: 14px;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+.emoji-picker-list {
+  padding-block-end: 12px;
+  user-select: none;
+}
+
+.emoji-picker-category-header {
+  color: #afafaf;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 18px 18px 12px;
+}
+
+.emoji-picker-row {
+  padding-inline: 12px;
+  scroll-margin-block: 12px;
+}
+
+.emoji-picker-button {
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  font-size: 18px;
+  height: 32px;
+  justify-content: center;
+  transition: transform 120ms ease;
+  width: 32px;
+}
+
+.emoji-picker-button:hover {
+  transform: scale(1.5);
+}
+
+.emoji-picker-button:active {
+  transform: scale(1.2);
+}
+
+.send-message-button {
+  background: transparent;
+  border: 0;
+  border-radius: 21px;
+  box-shadow:
+    0 30px 30px rgba(85, 85, 255, 0.2),
+    0 10px 21px rgba(29, 29, 29, 1);
+  color: #0b0b0b;
+  cursor: pointer;
+  display: grid;
+  height: 50px;
+  isolation: isolate;
+  padding: 0;
+  place-items: center;
+  position: relative;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  width: 50px;
+}
+
+.send-message-button::before {
+  background: linear-gradient(90deg, #8292ff, #a879ff, #8292ff);
+  background-position: 100% 0%;
+  background-size: 200% 100%;
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  position: absolute;
+  transition: background-position 300ms ease;
+  z-index: -1;
+}
+
+.send-message-button::after {
+  background: radial-gradient(120% 180% at 20% -40%,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0) 60%);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.send-message-button:hover {
+  transform: translateY(-1px) scale(1.05);
+}
+
+.send-message-button:hover::before {
+  background-position: 0% 0%;
+}
+
+.send-message-button:active {
+  transform: translateY(0) scale(1);
+}
+
+.send-message-button:disabled,
+.send-message-button[disabled] {
+  cursor: default;
+  filter: grayscale(0.4);
+  opacity: 0.6;
+  pointer-events: none;
+  transform: none;
+}
+
+.send-message-button img {
+  height: 23px;
+  object-fit: contain;
+  pointer-events: none;
+}

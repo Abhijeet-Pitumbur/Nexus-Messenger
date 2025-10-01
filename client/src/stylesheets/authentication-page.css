@@ -1,0 +1,129 @@
+/* client/src/stylesheets/authentication-page.css */
+
+/* ==========================================================================
+    Nexus Messenger – Authentication Page Styles
+    --------------------------------------------------------------------------
+    Overview:
+    - Styles for the sign-in / create-account screen, including branding,
+      headings, inputs, and action buttons.
+
+    Layout & Structure:
+    - Centers a glassmorphism "authentication-pane" within a full-viewport
+      container.
+    - Manages headline cross-fade during mode switch.
+
+    Visual System:
+    - Uses backdrop blur, subtle borders, and gradient surfaces.
+    - Provides button and input focus/hover animations consistent with app theme.
+
+    Accessibility & UX:
+    - High-contrast text and large targets for primary actions.
+    - Password visibility toggle icon aligned for precise hit area.
+
+    Conventions:
+    - Class names are prefixed with "authentication-" for page elements.
+    - Form elements reuse global form utility classes from base.css.
+   ========================================================================== */
+
+.authentication-page-container {
+  display: grid;
+  min-height: 100dvh;
+  padding: 24px;
+  place-items: center;
+}
+
+.authentication-pane {
+  backdrop-filter: blur(60px) saturate(140%);
+  background: linear-gradient(180deg,
+      rgba(55, 55, 55, 0.2) 0%,
+      rgba(45, 45, 45, 0.5) 100%);
+  background-clip: padding-box;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  max-width: 520px;
+  overflow: visible;
+  padding: 28px 32px 32px;
+  position: relative;
+  width: 100%;
+  -webkit-backdrop-filter: blur(60px) saturate(140%);
+}
+
+.authentication-header {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.authentication-subheadline {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.8em;
+  margin-bottom: 3px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+}
+
+.authentication-logo {
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4));
+  height: auto;
+  margin: 0 auto 15px auto;
+  width: 270px;
+}
+
+.authentication-headline-switch {
+  display: grid;
+  margin: 0 0 4px 0;
+}
+
+.authentication-headline-switch .authentication-headline {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition: opacity 220ms ease, transform 220ms ease;
+  will-change: opacity, transform;
+}
+
+.authentication-headline-switch .authentication-headline.show-headline {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.authentication-headline {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.password-visibility-toggle {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  height: 32px;
+  place-items: center;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-46%);
+  transition: transform 80ms ease;
+  width: 32px;
+}
+
+.password-visibility-toggle:active {
+  transform: translateY(-46%) scale(0.9);
+}
+
+.password-visibility-toggle img {
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+  width: 18px;
+}

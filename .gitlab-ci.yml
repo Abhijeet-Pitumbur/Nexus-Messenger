@@ -1,0 +1,117 @@
+# .gitlab-ci.yml
+
+# Nexus Messenger — CI/CD pipeline (GitLab)
+#
+# Purpose
+# -------
+# Define a workspace-aware pipeline that:
+# - Installs dependencies from lockfile.
+# - Lints all workspaces.
+# - Builds client and server.
+# - Runs tests against an ephemeral Redis service.
+# - Builds a production server image.
+#
+# Conventions
+# -----------
+# - Uses Node.js 20 slim base images.
+# - Caches npm metadata per branch to speed up installs.
+# - Assumes a runner tag "wsl" (adjust as needed).
+
+image: node:20-slim
+
+# Pipeline stages executed in order.
+stages:
+    - install
+    - lint
+    - build
+    - test
+    - docker
+
+# Cache npm metadata to accelerate subsequent job installs.
+cache:
+    key: $CI_COMMIT_REF_SLUG
+    paths:
+        - .npm/
+
+# ───────────────────────────── Install dependencies ──────────────────────────
+install:
+    stage: install
+    variables:
+        NODE_ENV: development
+    script:
+        - apt-get update --quiet
+        - apt-get install --assume-yes git
+        # Lockfile-driven install with workspace awareness.
+        - npm clean-install
+    tags: [wsl]
+
+# ───────────────────────────────── ESLint linting ────────────────────────────
+lint:
+    stage: lint
+    variables:
+        NODE_ENV: development
+    script:
+        - npm clean-install
+        - npm run lint
+    tags: [wsl]
+
+# ─────────────────────────────── Build: client ───────────────────────────────
+build_client:
+    stage: build
+    variables:
+        NODE_ENV: development
+    script:
+        - npm clean-install
+        - npm run build --workspace=client
+    tags: [wsl]
+
+# ─────────────────────────────── Build: server ───────────────────────────────
+build_server:
+    stage: build
+    variables:
+        NODE_ENV: development
+    script:
+        - npm clean-install
+        - npm run build --workspace=server
+    tags: [wsl]
+
+# ─────────────────────────────── Test (with Redis) ───────────────────────────
+test:
+    stage: test
+    image: node:20-slim
+    services:
+        # Disposable Redis instance for test runs; reachable at hostname "redis".
+        - name: redis:7-alpine
+          alias: redis
+    variables:
+        NODE_ENV: test
+        # Point application code to the ephemeral Redis service.
+        REDIS_URL: redis://redis:6379/15
+        # Simple readiness probe to avoid race with Redis startup.
+        WAIT_FOR_REDIS: "bash -c 'for i in {1..10}; do redis-cli -h redis ping && exit 0 || sleep 1; done; exit 1'"
+    before_script:
+        - apt-get update --quiet && apt-get install --assume-yes git redis-tools
+        - npm clean-install
+        - eval "$WAIT_FOR_REDIS"
+    script:
+        - npm run test:ci
+    tags: [wsl]
+
+# ─────────────────────────────── Build server image ──────────────────────────
+build_server_image:
+    stage: docker
+    image:
+        name: docker:25.0.3-cli
+        entrypoint: [''] # Use shell entrypoint for subsequent commands.
+    services:
+        # Docker-in-Docker service for image builds (TLS disabled for CI simplicity).
+        - name: docker:25.0.3-dind
+          alias: docker
+          command: ['--host=tcp://0.0.0.0:2375', '--tls=false']
+    variables:
+        DOCKER_HOST: tcp://docker:2375
+        DOCKER_TLS_CERTDIR: ''
+    script:
+        - docker info
+        - docker build --tag nexus-server --file server/Dockerfile .
+    tags: [wsl]

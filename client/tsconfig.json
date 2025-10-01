@@ -1,0 +1,13 @@
+{
+    "files": [],
+    "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }],
+    "compilerOptions": {
+        "baseUrl": ".",
+        "jsx": "react-jsx",
+        "types": ["vite/client", "react", "react-dom", "jest"],
+        "esModuleInterop": true,
+        "paths": {
+            "../../shared/*": ["/shared/*"]
+        }
+    }
+}

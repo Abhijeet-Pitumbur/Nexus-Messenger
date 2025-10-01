@@ -1,0 +1,24 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "module": "CommonJS",
+        "moduleResolution": "Node10",
+        "target": "ES2020",
+        "rootDir": "..",
+        "outDir": "dist",
+        "esModuleInterop": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "declaration": false,
+        "sourceMap": false
+    },
+    "include": ["./**/*.ts", "../shared/**/*.ts"],
+    "exclude": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/__tests__/**",
+        "../client/**",
+        "dist/**",
+        "node_modules/**"
+    ]
+}

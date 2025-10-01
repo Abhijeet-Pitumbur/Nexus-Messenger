@@ -1,0 +1,9 @@
+/* client/src/main.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import './stylesheets/base.css';
+@import './stylesheets/authentication-page.css';
+@import './stylesheets/chat-page.css';
+@import './stylesheets/chats-sidebar-pane.css';
+@import './stylesheets/current-chat-pane.css';
+@import './stylesheets/message-input.css';

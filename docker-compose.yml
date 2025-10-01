@@ -1,0 +1,75 @@
+# docker-compose.yml
+
+# Nexus Messenger — Local development stack
+#
+# Purpose
+# -------
+# Provision a reproducible multi-service environment for local development:
+# - redis  : Redis 7 (Alpine) for persistence and pub/sub.
+# - server : Node.js API/WebSocket server.
+# - client : Static SPA served by Nginx after a production build.
+#
+# Networking
+# ----------
+# All services join the user-defined bridge network "nexus-network" for
+# container-to-container DNS discovery.
+#
+# Volumes
+# -------
+# - redis-data: persists Redis state across restarts and rebuilds.
+
+services:
+    # ─────────────────────────────── Redis (state) ─────────────────────────────
+    redis:
+        image: redis:7.4.5-alpine
+        container_name: nexus-redis
+        ports:
+            - '6379:6379' # Expose for local tooling (redis-cli, tests).
+        volumes:
+            - redis-data:/data
+        # Enable periodic snapshots; AOF disabled for local speed.
+        command: >
+            redis-server
+            --save 5 1
+            --appendonly no
+            --loglevel warning
+        networks:
+            - nexus-network
+
+    # ─────────────────────────────── Server (API/WS) ───────────────────────────
+    server:
+        build:
+            context: .
+            dockerfile: server/Dockerfile
+        container_name: nexus-server
+        environment:
+            - REDIS_URL=redis://redis:6379
+        depends_on:
+            - redis
+        ports:
+            - '3000:3000' # HTTP API (REST)
+            - '3001:3001' # WebSocket
+        networks:
+            - nexus-network
+
+    # ─────────────────────────────── Client (SPA) ──────────────────────────────
+    client:
+        build:
+            context: .
+            dockerfile: client/Dockerfile
+        container_name: nexus-client
+        depends_on:
+            - server
+        ports:
+            - '5173:80' # Serve built assets via Nginx on host port 5173.
+        networks:
+            - nexus-network
+
+networks:
+    nexus-network:
+        name: nexus-network
+
+volumes:
+    redis-data:
+        name: nexus-redis-data
+        external: true

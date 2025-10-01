@@ -1,0 +1,363 @@
+/* client/src/stylesheets/chat-page.css */
+
+/* ==========================================================================
+    Nexus Messenger – Chat Page Shell
+    --------------------------------------------------------------------------
+    Overview:
+    - High-level page grid and shared chrome for chat-related surfaces
+      (sidebar pane, current chat pane, modals, popovers, and overlays).
+
+    Layout:
+    - Two-column grid: sidebar (25vw) and main chat area.
+    - Shared "chats-pane" glassmorphism container styling.
+
+    UI Components:
+    - "more-options-button", modal containers/underlays, popover positioning
+      and transitions, and global loading overlay visuals.
+
+    Interaction:
+    - Hover/active animations, entrance/exit transitions for modals/popovers.
+
+    Conventions:
+    - Components within this file are generic wrappers; inner content is styled
+      in their respective component CSS files.
+   ========================================================================== */
+
+.chat-page-container {
+  display: grid;
+  gap: 50px;
+  grid-template-columns: 25vw 1fr;
+  height: 100dvh;
+  padding: 70px;
+}
+
+.chats-pane {
+  backdrop-filter: blur(80px) saturate(140%);
+  background: linear-gradient(180deg,
+      rgba(55, 55, 55, 0.1) 0%,
+      rgba(45, 45, 45, 0.4) 100%);
+  background-clip: padding-box;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  padding: 26px 21px;
+  -webkit-backdrop-filter: blur(80px) saturate(140%);
+}
+
+.more-options-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  height: 36px;
+  margin-right: 5px;
+  place-items: center;
+  transition: transform 120ms ease;
+}
+
+.more-options-button:hover {
+  transform: scale(1.15);
+}
+
+.more-options-button:active {
+  transform: scale(1.05);
+}
+
+.more-options-button img {
+  height: 16px;
+  object-fit: contain;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.modal-container {
+  display: grid;
+  inset: 0;
+  place-items: center;
+  position: fixed;
+  z-index: 9999;
+}
+
+.modal-underlay {
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+  background: rgba(10, 10, 10, 0.7);
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 160ms ease;
+}
+
+.modal {
+  background: linear-gradient(0deg,
+      rgba(50, 28, 67, 0.95) 0%,
+      rgba(42, 55, 66, 0.99) 100%);
+  backdrop-filter: blur(60px) saturate(140%);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  isolation: isolate;
+  opacity: 0;
+  padding: 35px 35px 30px;
+  position: relative;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+  -webkit-backdrop-filter: blur(60px) saturate(140%);
+  width: min(92vw, 520px);
+}
+
+.show-modal .modal-underlay {
+  opacity: 1;
+}
+
+.show-modal .modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.modal-title {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.modal-close-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  height: 34px;
+  place-items: center;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  transition: transform 120ms ease;
+}
+
+.modal-close-button:hover {
+  transform: scale(1.2);
+}
+
+.modal-close-button:active {
+  transform: scale(0.9);
+}
+
+.modal-close-button img {
+  height: 16px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.modal-content {
+  display: grid;
+  gap: 12px;
+}
+
+.modal .form-secondary-button:hover {
+  background: rgba(47, 32, 65, 0.5);
+}
+
+.modal-action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.popover-anchor {
+  display: inline-block;
+  position: relative;
+}
+
+.popover-container {
+  -webkit-backdrop-filter: blur(5px) saturate(140%);
+  backdrop-filter: blur(5px) saturate(140%);
+  background: linear-gradient(180deg,
+      rgba(42, 33, 55, 0.95) 0%,
+      rgba(37, 49, 58, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  min-width: 220px;
+  opacity: 0;
+  overflow: hidden;
+  padding: 8px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 0s linear 160ms;
+  visibility: hidden;
+  width: max-content;
+  z-index: 999;
+}
+
+.popover-container.show-popover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
+  visibility: visible;
+}
+
+.popover-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+}
+
+.popover-item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  column-gap: 10px;
+  cursor: pointer;
+  display: grid;
+  font: inherit;
+  font-size: 14px;
+  gap: 10px;
+  grid-template-columns: 22px 1fr 15px;
+  padding: 10px 25px 10px 12px;
+  text-align: left;
+  transition:
+    transform 120ms ease,
+    background 120ms ease;
+  width: 100%;
+}
+
+.popover-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1.5px);
+}
+
+.popover-item:active {
+  transform: translateY(0);
+}
+
+.popover-item-icon {
+  height: 19px;
+  justify-self: center;
+  max-width: 100%;
+  object-fit: contain;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+  width: auto;
+}
+
+.popover-item-label {
+  flex: 1;
+}
+
+.loading-overlay {
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  align-items: center;
+  backdrop-filter: blur(8px) saturate(140%);
+  background: rgba(10, 10, 10, 0.7);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 400ms ease;
+  z-index: 99999;
+}
+
+.loading-overlay.show-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.loading-animation-container {
+  align-items: center;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.loading-animation {
+  filter: drop-shadow(5px 5px 15px rgba(255, 255, 255, 0.2));
+  height: 280px;
+  filter: saturate(200%);
+}
+
+.loading-animation-text {
+  color: #cccccc;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.checkbox-container {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  margin-left: 5px;
+  user-select: none;
+}
+
+.checkbox-container input {
+  height: 0;
+  opacity: 0;
+  position: absolute;
+  width: 0;
+}
+
+.checkmark {
+  border: 2px solid #5d5d67;
+  border-radius: 99px;
+  flex-shrink: 0;
+  height: 20px;
+  margin-right: 8px;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 20px;
+}
+
+.checkbox-container input:checked~.checkmark {
+  background-color: #8cd179;
+  border-color: #8cd179;
+}
+
+.checkmark:after {
+  border: solid #292537;
+  border-width: 0 2px 2px 0;
+  content: "";
+  display: none;
+  height: 10px;
+  left: 6px;
+  position: absolute;
+  top: 2px;
+  transform: rotate(45deg) scale(0);
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 5px;
+}
+
+.checkbox-container input:checked~.checkmark:after {
+  display: block;
+  transform: rotate(45deg) scale(1);
+}

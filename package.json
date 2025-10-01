@@ -1,0 +1,62 @@
+{
+    "name": "nexus",
+    "version": "10.0.0",
+    "description": "Nexus Messenger",
+    "type": "module",
+    "main": "index.js",
+    "private": true,
+    "scripts": {
+        "start": "echo 'Starting development servers for client and server...' && docker compose down client server > /dev/null 2>&1 && npm run redis:start && concurrently --kill-others --names server,client --prefix-colors green,blue 'npm run dev --workspace=server' 'npm run dev --workspace=client'",
+        "redis:start": "echo 'Starting Redis with Docker...' && docker volume inspect nexus-redis-data >/dev/null 2>&1 || (docker volume create nexus-redis-data > /dev/null 2>&1 && docker run --rm --quiet --volume nexus-redis-data:/data --volume ./redis-seed:/seed:ro busybox sh -c 'cp /seed/dump.rdb /data/dump.rdb') && docker compose up --quiet-pull --quiet-build --detach redis",
+        "redis:stop": "echo 'Stopping Redis with Docker...' && docker compose down",
+        "redis:save": "echo 'Saving Redis volume to a local snapshot...' && docker volume create nexus-redis-data > /dev/null 2>&1 && docker compose up --quiet-pull --quiet-build --detach redis && docker compose exec redis redis-cli SAVE && docker compose cp redis:/data/dump.rdb ./redis-seed/dump.rdb",
+        "redis:delete": "echo 'Stopping and deleting Redis volume...' && docker compose down && docker volume rm nexus-redis-data > /dev/null 2>&1",
+        "stack:start": "echo 'Starting entire Docker stack...' && docker volume inspect nexus-redis-data >/dev/null 2>&1 || (docker volume create nexus-redis-data > /dev/null 2>&1 && docker run --rm --quiet --volume nexus-redis-data:/data --volume ./redis-seed:/seed:ro busybox sh -c 'cp /seed/dump.rdb /data/dump.rdb') && docker compose up --quiet-pull --quiet-build --detach && docker compose ps --format 'table {{.Name}}\\t{{.Status}}\\t{{.Ports}}'",
+        "stack:stop": "echo 'Stopping entire Docker stack...' && docker compose down",
+        "build": "echo 'Building client and server workspaces...' && npm run build --workspace=server && npm run build --workspace=client",
+        "test": "echo 'Running all tests...' && cross-env NODE_ENV=test REDIS_URL=redis://localhost:6379/15 jest --passWithNoTests",
+        "test:watch": "echo 'Running tests in watch mode...' && cross-env NODE_ENV=test REDIS_URL=redis://localhost:6379/15 jest --watch",
+        "test:ci": "echo 'Running all tests in GitLab CI...' && cross-env NODE_ENV=test jest --passWithNoTests",
+        "lint": "echo 'Linting client, server, and shared code...' && eslint '{client,server,shared}/**/*.{ts,tsx}'",
+        "format": "echo 'Formatting code and documents...' && prettier --write '{client,server,shared}/**/*.{ts,tsx,json,md}'"
+    },
+    "workspaces": [
+        "client",
+        "server"
+    ],
+    "author": "Abhijeet Pitumbur",
+    "keywords": [],
+    "license": "ISC",
+    "repository": {
+        "type": "git",
+        "url": "git@code.gitlab.com:abhijeet/nexus.git"
+    },
+    "dependencies": {
+        "redis": "^5.5.6",
+        "ws": "^8.18.3"
+    },
+    "devDependencies": {
+        "@testing-library/jest-dom": "^6.6.3",
+        "@testing-library/react": "^16.3.0",
+        "@types/jest": "^30.0.0",
+        "@typescript-eslint/eslint-plugin": "^8.35.1",
+        "@typescript-eslint/parser": "^8.35.1",
+        "concurrently": "^9.2.0",
+        "cross-env": "^10.0.0",
+        "eslint": "^9.30.1",
+        "eslint-config-prettier": "^10.1.5",
+        "eslint-import-resolver-typescript": "^4.4.4",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-prettier": "^5.5.1",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^5.2.0",
+        "jest": "^30.0.4",
+        "jest-environment-jsdom": "^30.0.4",
+        "jest-websocket-mock": "^2.5.0",
+        "prettier": "^3.6.2",
+        "supertest": "^7.1.3",
+        "ts-jest": "^29.4.0",
+        "typescript": "^5.8.3",
+        "typescript-eslint": "^8.35.1"
+    }
+}

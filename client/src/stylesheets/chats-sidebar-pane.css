@@ -1,0 +1,357 @@
+/* client/src/stylesheets/chats-sidebar-pane.css */
+
+/* ==========================================================================
+    Nexus Messenger – Chats Sidebar Pane
+    --------------------------------------------------------------------------
+    Overview:
+    - Styles the left sidebar: account header, chat list, placeholders, and
+      floating action buttons.
+
+    Layout & Structure:
+    - Flex column layout with scrollable chat list and masked edges.
+    - Grid-based "sidebar-chat" item with name, preview, timestamp, and badge.
+
+    Visual Treatment:
+    - Profile picture sizes, gradient text username, unread badge appearance.
+    - Hover sheen, subtle borders, and card-like elevation.
+
+    UX Details:
+    - Current selection highlighting, empty-state placeholder layout, FABs with
+      gradient backgrounds and motion on hover/press.
+
+    Conventions:
+    - Sidebar-specific classes are prefixed with "chats-sidebar-" or
+      "sidebar-chat" for clarity.
+   ========================================================================== */
+
+.chats-sidebar-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.chats-sidebar-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+}
+
+.profile-picture {
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+  object-fit: cover;
+  user-select: none;
+}
+
+.small-profile-picture {
+  height: 45px;
+  margin-right: 10px;
+  width: 45px;
+}
+
+.medium-profile-picture {
+  height: 55px;
+  margin-right: 10px;
+  width: 55px;
+}
+
+.chats-sidebar-header .my-account {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.chats-sidebar-header .my-account-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.1;
+}
+
+.my-account-headline,
+.my-account-offline {
+  color: rgba(255, 255, 255, 0.65);
+  display: block;
+  font-size: 0.8rem;
+}
+
+.my-account-offline {
+  color: #ff7e7e;
+  font-weight: 600;
+}
+
+.my-account-username {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(to right, #c693e3, #b5a7f3, #7f8ce4);
+  color: transparent;
+  font-size: 1.1rem;
+  font-weight: 600;
+  max-width: fit-content;
+}
+
+.list-of-chats {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent,
+      #000000 10px,
+      #000000 calc(100% - 15px),
+      transparent);
+  display: flex;
+  flex: 1;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+  mask-image: linear-gradient(to bottom,
+      transparent,
+      #000000 10px,
+      #000000 calc(100% - 15px),
+      transparent);
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 6px 70px;
+}
+
+.sidebar-chat {
+  all: unset;
+  align-items: center;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  display: grid;
+  flex: 0 0 auto;
+  gap: 2px 10px;
+  grid-template-areas:
+    "picture name timestamp"
+    "picture preview unread";
+  grid-template-columns: auto minmax(0, 1fr) max-content;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 12px 16px;
+  position: relative;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.sidebar-chat::before {
+  background:
+    linear-gradient(115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.1) 45%,
+      rgba(255, 255, 255, 0.25) 50%,
+      rgba(255, 255, 255, 0.1) 55%,
+      rgba(255, 255, 255, 0) 100%);
+  content: "";
+  height: 220%;
+  left: -30%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: -60%;
+  transform: translateX(-120%) rotate(10deg);
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.6, 0.2, 1),
+    opacity 220ms ease;
+  width: 60%;
+}
+
+.sidebar-chat::after {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 220ms ease;
+}
+
+.sidebar-chat:hover {
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+  background: rgba(164, 139, 179, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 26px rgba(138, 163, 255, 0.1),
+    0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-chat:hover::before {
+  opacity: 1;
+  transform: translateX(180%) rotate(10deg);
+}
+
+.sidebar-chat:hover::after {
+  opacity: 0.6;
+}
+
+.current-sidebar-chat {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.list-of-chats .sidebar-chat .small-profile-picture {
+  grid-area: picture;
+}
+
+.list-of-chats .sidebar-chat .sidebar-chat-name {
+  font-weight: 600;
+  grid-area: name;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-of-chats .sidebar-chat .sidebar-chat-preview {
+  color: #b5b5b5;
+  font-size: 16px;
+  grid-area: preview;
+  margin-top: 2px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-of-chats .sidebar-chat .sidebar-chat-preview-placeholder {
+  font-style: italic;
+}
+
+.sidebar-chat:not(:has(.unread-messages-badge)) .sidebar-chat-preview {
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+
+.list-of-chats .sidebar-chat .sidebar-chat-timestamp {
+  color: #9a9a9a;
+  grid-area: timestamp;
+  justify-self: end;
+}
+
+.unread-messages-badge {
+  align-self: center;
+  background: #b12626;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  grid-area: unread;
+  justify-self: end;
+  line-height: 20px;
+  margin-left: 0;
+  padding: 0 8px;
+}
+
+.chats-placeholder-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  padding: 10px 0;
+}
+
+.chats-placeholder {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: auto;
+  margin-top: auto;
+}
+
+.chats-placeholder img {
+  height: 50px;
+  opacity: 0.8;
+}
+
+.chats-placeholder .chats-placeholder-text {
+  margin: 0 0 20px 0;
+}
+
+.chats-placeholder-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chats-placeholder-buttons .form-button {
+  align-self: center;
+  width: 85%;
+}
+
+.floating-action-buttons {
+  bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  right: 25px;
+}
+
+.floating-action-button {
+  background: transparent;
+  border: 0;
+  border-radius: 21px;
+  box-shadow:
+    0 30px 30px rgba(85, 85, 255, 0.2),
+    0 10px 21px rgba(29, 29, 29, 1);
+  color: #0b0b0b;
+  cursor: pointer;
+  display: grid;
+  height: 57px;
+  isolation: isolate;
+  padding: 0;
+  place-items: center;
+  position: relative;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  width: 57px;
+}
+
+.floating-action-button::before {
+  background: linear-gradient(90deg, #8292ff, #a879ff, #8292ff);
+  background-position: 100% 0%;
+  background-size: 200% 100%;
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  position: absolute;
+  transition: background-position 300ms ease;
+  z-index: -1;
+}
+
+.floating-action-button::after {
+  background: radial-gradient(120% 180% at 20% -40%,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0) 60%);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.floating-action-button:hover {
+  transform: translateY(-1px) scale(1.05);
+}
+
+.floating-action-button:hover::before {
+  background-position: 0% 0%;
+}
+
+.floating-action-button:active {
+  transform: translateY(0) scale(1);
+}
+
+.floating-action-button img {
+  height: 30px;
+  object-fit: contain;
+  pointer-events: none;
+}

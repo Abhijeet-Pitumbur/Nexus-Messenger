@@ -1,0 +1,13 @@
+{
+    "extends": "./tsconfig.app.json",
+    "compilerOptions": {
+        "module": "CommonJS",
+        "moduleResolution": "node",
+        "verbatimModuleSyntax": false,
+        "esModuleInterop": true,
+        "resolveJsonModule": true,
+        "types": ["jest", "node", "vite/client", "react", "react-dom"],
+        "noEmit": true
+    },
+    "include": ["src"]
+}
