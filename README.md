@@ -10,8 +10,8 @@ From the perspective of software engineering, Nexus Messenger highlights the int
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-2.png'/></p>
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-3.png'/></p>
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-4.png'/></p>
-<p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-1.gif'/></p>
-<p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-2.gif'/></p>
+<p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-1.gif' width='92%'/></p>
+<p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-2.gif' width='92%'/></p>
 
 ## Key Features
 
