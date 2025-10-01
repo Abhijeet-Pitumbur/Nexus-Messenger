@@ -7,10 +7,10 @@ At its core, Nexus Messenger is an **instant messaging platform** that allows us
 From the perspective of software engineering, Nexus Messenger highlights the integration of **React and TypeScript** on the client, **Node.js and Redis** on the backend, **WebSockets** for real-time communication, and cloud-backed file storage through **Cloudflare R2**. It explores how systems like the **OpenAI API** can be integrated into user-facing applications in a practical and non-intrusive way, avoiding the common pitfall of overwhelming users with AI features. Combined with a containerized Docker development environment, comprehensive testing frameworks, and continuous integration pipelines, Nexus Messenger represents a complete demonstration of end-to-end system design.
 
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-1.png'/></p>
-<p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-1.gif'/></p>
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-2.png'/></p>
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-3.png'/></p>
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/screenshot-4.png'/></p>
+<p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-1.gif'/></p>
 <p align='center'><img src='https://github.com/Abhijeet-Pitumbur/Nexus-Messenger/blob/main/demo/demo-2.gif'/></p>
 
 ## Key Features
